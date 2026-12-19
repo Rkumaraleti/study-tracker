@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #faf9f6;
+  --color-card: #ffffff;
+  --color-line: #e5e5e0;
+  --color-ink: #18181b;
+  --color-muted: #71717a;
+  --color-accent: #2563eb;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+.num, .tabular { font-variant-numeric: tabular-nums; }
+input, select, textarea { font: inherit; }
+
+@keyframes st-breathe {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .print-card { break-inside: avoid; border-color: #ccc !important; }
+  @page { margin: 14mm; }
+}
